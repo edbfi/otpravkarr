@@ -40,6 +40,8 @@ export const kit = {
 } satisfies Parameters<typeof sveltekit>[0];
 
 export default defineConfig({
+	// Even small font subsets must load from this origin to satisfy font-src 'self'.
+	build: { assetsInlineLimit: (path) => (path.endsWith(".woff2") ? false : undefined) },
 	plugins: [
 		sveltekit(kit),
 		// Static css() calls become class strings at build time, so no styling runtime ships.
