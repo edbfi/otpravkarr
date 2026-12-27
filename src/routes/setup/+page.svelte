@@ -248,7 +248,7 @@ const control = css({
 		<form
 			method="post"
 			novalidate
-			use:enhance={submit}
+			{@attach enhance(submit)}
 			class={css({
 				display: "flex",
 				flexDirection: "column",
