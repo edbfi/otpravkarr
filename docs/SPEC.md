@@ -700,7 +700,7 @@ Setup facts for this stack:
 | `bun run --bun smoke` | Playwright e2e: the browser smoke test, the language tests (`i18n.test.ts`), the key tests and the setup tests, with a key and a temporary database it generates, never a developer's `.env` or exported key; it starts the built server, so `build` comes first, and Chromium comes from `bunx --bun playwright install chromium` |
 | `bun run --bun lint` | `biome ci`, read-only; `biome.json` lists the file extensions Biome checks |
 | `bun run --bun db:generate` | Drizzle Kit generates a migration in `drizzle/` from the schema, then Biome formats it; review it before committing |
-| `prek run --all-files --hook-stage manual` | the hooks CI runs before the build |
+| `prek run --all-files --hook-stage manual` | the hooks CI runs before the build. Local runs need prek 0.5.0 or newer and `uv` on `PATH`. |
 
 ## Project structure
 
