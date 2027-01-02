@@ -22,9 +22,11 @@ If you changed the key by mistake, set the old one back. If you must change it, 
 
 Keep the database folder on a persistent volume. The database is `data/otpravkarr.db` in the working directory, unless `OTPRAVKARR_DATABASE_PATH` names another file.
 
-To back up, stop otpravkarr and copy the whole folder. The `.db` file alone can miss recent changes. Keep a copy of the master key too, but not in the same place. You need both to restore.
+To back up, stop otpravkarr and copy the whole folder. The `.db` file alone is not a backup: recent data, even the owner account, can be in the files beside it. Keep a copy of the master key too, but not in the same place.
 
-Back up before each upgrade, and note the version. An older version won't start on a database that a newer one has updated. To go back, restore the backup made with the older version.
+To restore, stop otpravkarr, replace the whole folder with the copy, and use the same master key.
+
+Back up before each upgrade, and note the commit you run (`git rev-parse HEAD`). An older version won't start on a database that a newer one has updated. To go back, check out that commit, build it and restore its backup.
 
 ## Reverse proxy
 
@@ -34,7 +36,7 @@ Pass the browser's `Host` header on to otpravkarr. In nginx, use `proxy_set_head
 | --- | --- | --- |
 | `ORIGIN` | the address browsers use, such as `https://otpravkarr.example`, without a path; leave it out rather than empty | none |
 
-If you see "Access denied" when you submit a form, check `ORIGIN`. If it is set, it must match the address in the browser exactly. If not, the proxy changes the `Host` header.
+If you see "Access denied" when you submit a form, check `ORIGIN`. If it is set, it must match the address in the browser exactly. If it isn't set, the proxy is changing the `Host` header.
 
 > [!WARNING]
 > Over HTTPS, otpravkarr tells browsers to use only HTTPS for its host name for a year, on every port. Other apps on the same host name then need HTTPS too.
