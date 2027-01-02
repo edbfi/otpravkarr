@@ -156,8 +156,8 @@ validation in `setup`, in otpravkarr, on Linux arm64 and x64 with no `node`, `np
 - **The production build** opens the database through Turso's native binding. The binding can't
   be bundled, because Turso's loader finds it with a runtime `require`, so the platform's package
   (`@tursodatabase/database-linux-x64-gnu` or `-linux-arm64-gnu`) ships beside `build/`. Without
-  any `node_modules`, Bun would quietly download the package when the server starts, so the README
-  and `preview` start the built server with `--no-install`.
+  any `node_modules`, Bun would quietly download the package when the server starts, so `preview`
+  starts the built server with `bun --no-install ./build`; do the same when running it elsewhere.
 - **Rollback isolation:** a transaction that rolls back leaves a concurrent write on the same
   connection in place (`db/client.test.ts`, which fails on `1.0.0-rc.4`).
 
